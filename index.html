@@ -12,9 +12,9 @@
     }
     body {
       margin: 0;
-      padding: 16px;
+      padding: 14px 10px;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif;
-      background: linear-gradient(135deg, #1b4332 0%, #081c15 100%);
+      background: linear-gradient(155deg, #c1121f 0%, #800f2f 48%, #2d6a4f 100%);
       color: #fff;
       min-height: 100vh;
       display: flex;
@@ -23,18 +23,19 @@
     }
     header {
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       max-width: 480px;
     }
     h1 {
       font-size: 1.32rem;
       margin: 0 0 6px 0;
-      color: #ffd166;
+      color: #fff3b0;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.25);
     }
     p.subtitle {
       font-size: 0.85rem;
       margin: 0;
-      color: #d8f3dc;
+      color: #ffffff;
       line-height: 1.4;
     }
     .status-bar {
@@ -43,73 +44,84 @@
       align-items: center;
       width: 100%;
       max-width: 480px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
       padding: 8px 14px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      -size: 0.9rem;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
     .status-bar span strong {
       color: #ffd166;
-      -size: 1.1rem;
+      font-size: 1.15rem;
     }
     button.reset-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       color: #fff;
       padding: 5px 10px;
-      border-radius: 6px;
-      -size: 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
     }
     .grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 7px;
       width: 100%;
       max-width: 480px;
-      aspect-ratio: 1 / 1;
     }
     .cell {
-      background: #ffffff;
+      background: #fffdf9;
       color: #1b4332;
-      border-radius: 10px;
-      padding: 6px;
+      border-radius: 12px;
+      padding: 8px 5px;
+      min-height: 88px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      -size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       line-height: 1.25;
       cursor: pointer;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.25);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.18);
       transition: transform 0.1s ease, background-color 0.2s ease, color 0.2s ease;
       position: relative;
-      overflow: hidden;
+      word-break: break-word;
     }
     .cell:active {
       transform: scale(0.95);
     }
     .cell.active {
-      background: #d62828;
+      background: #2d6a4f;
       color: #ffffff;
       border: 2px solid #ffd166;
     }
     .cell.active::after {
       content: "✓";
       position: absolute;
-      top: 3px;
+      top: 2px;
       right: 5px;
       font-size: 0.75rem;
       color: #ffd166;
       font-weight: bold;
     }
+    .cell.line-win {
+      background: #ffd166;
+      color: #780000;
+      border: 2px solid #ffffff;
+    }
+    .cell.line-win::after {
+      color: #780000;
+    }
     #bingo-banner {
       display: none;
       margin-top: 14px;
       background: #ffd166;
-      color: #9b2226;
+      color: #780000;
       padding: 12px 18px;
       border-radius: 12px;
       font-weight: 800;
@@ -117,7 +129,7 @@
       text-align: center;
       max-width: 480px;
       width: 100%;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
       animation: pop 0.3s ease;
     }
     @keyframes pop {
@@ -125,11 +137,11 @@
       100% { transform: scale(1); }
     }
     footer {
-      margin-top: 20px;
+      margin-top: 18px;
       padding-bottom: 12px;
       font-size: 0.98rem;
       font-weight: 600;
-      color: #d8f3dc;
+      color: #fff3b0;
       text-align: center;
     }
   </style>
@@ -206,40 +218,59 @@
         const cell = document.createElement("div");
         cell.className = "cell" + (state[idx] ? " active" : "");
         cell.textContent = text;
-        cell.onclick = () => toggleCell(idx, cell);
+        cell.onclick = () => toggleCell(idx);
         gridEl.appendChild(cell);
       });
 
-      checkLines();
+      updateBoardUI();
     }
 
-    function toggleCell(idx, cellEl) {
+    function toggleCell(idx) {
       state[idx] = !state[idx];
-      cellEl.classList.toggle("active", state[idx]);
       localStorage.setItem("sw_xmas_bingo_state", JSON.stringify(state));
-      checkLines();
+      updateBoardUI();
     }
 
-    function checkLines() {
+    function updateBoardUI() {
+      const cells = gridEl.querySelectorAll(".cell");
+      const winningIndices = new Set();
       let lines = 0;
 
       // 檢查 4 條橫線
       for (let r = 0; r < 4; r++) {
-        if (state[r * 4] && state[r * 4 + 1] && state[r * 4 + 2] && state[r * 4 + 3]) {
+        const row = [r * 4, r * 4 + 1, r * 4 + 2, r * 4 + 3];
+        if (row.every(i => state[i])) {
           lines++;
+          row.forEach(i => winningIndices.add(i));
         }
       }
 
       // 檢查 4 條直線
       for (let c = 0; c < 4; c++) {
-        if (state[c] && state[c + 4] && state[c + 8] && state[c + 12]) {
+        const col = [c, c + 4, c + 8, c + 12];
+        if (col.every(i => state[i])) {
           lines++;
+          col.forEach(i => winningIndices.add(i));
         }
       }
 
       // 檢查 2 條對角斜線
-      if (state[0] && state[5] && state[10] && state[15]) lines++;
-      if (state[3] && state[6] && state[9] && state[12]) lines++;
+      const diag1 =;
+      if (diag1.every(i => state[i])) {
+        lines++;
+        diag1.forEach(i => winningIndices.add(i));
+      }
+
+      const diag2 =;
+      if (diag2.every(i => state[i])) {
+        lines++;
+        diag2.forEach(i => winningIndices.add(i));
+      }
+
+      cells.forEach((cell, idx) => {
+        cell.classList.toggle("active", state[idx]);
+        cell.classList.toggle("line-win", winningIndices.has(idx));
+      });
 
       lineCountEl.textContent = lines;
       bannerEl.style.display = lines >= 2 ? "block" : "none";
