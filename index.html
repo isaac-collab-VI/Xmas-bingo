@@ -187,6 +187,7 @@
     const gridEl = document.getElementById("bingo-grid");
     const lineCountEl = document.getElementById("line-count");
     const bannerEl = document.getElementById("bingo-banner");
+    const itemsHash = JSON.stringify(items);
     let state = Array(16).fill(false);
 
     function shuffle(array) {
@@ -199,16 +200,28 @@
     }
 
     function initBoard() {
-      const savedCard = localStorage.getItem("sw_xmas_bingo_card");
-      const savedState = localStorage.getItem("sw_xmas_bingo_state");
+      let cardItems = null;
+      try {
+        const savedHash = localStorage.getItem("sw_xmas_bingo_hash");
+        const savedCard = JSON.parse(localStorage.getItem("sw_xmas_bingo_card"));
+        const savedState = JSON.parse(localStorage.getItem("sw_xmas_bingo_state"));
 
-      let cardItems;
-      if (savedCard && savedState) {
-        cardItems = JSON.parse(savedCard);
-        state = JSON.parse(savedState);
-      } else {
+        if (
+          savedHash === itemsHash &&
+          Array.isArray(savedCard) && savedCard.length === 16 &&
+          Array.isArray(savedState) && savedState.length === 16
+        ) {
+          cardItems = savedCard;
+          state = savedState;
+        }
+      } catch (e) {
+        cardItems = null;
+      }
+
+      if (!cardItems) {
         cardItems = shuffle(items);
         state = Array(16).fill(false);
+        localStorage.setItem("sw_xmas_bingo_hash", itemsHash);
         localStorage.setItem("sw_xmas_bingo_card", JSON.stringify(cardItems));
         localStorage.setItem("sw_xmas_bingo_state", JSON.stringify(state));
       }
@@ -238,7 +251,7 @@
 
       // 檢查 4 條橫線
       for (let r = 0; r < 4; r++) {
-        const row = [r * 4, r * 4 + 1, r * 4 + 2, r * 4 + 3];
+        const row = new Array(r * 4, r * 4 + 1, r * 4 + 2, r * 4 + 3);
         if (row.every(i => state[i])) {
           lines++;
           row.forEach(i => winningIndices.add(i));
@@ -247,7 +260,7 @@
 
       // 檢查 4 條直線
       for (let c = 0; c < 4; c++) {
-        const col = [c, c + 4, c + 8, c + 12];
+        const col = new Array(c, c + 4, c + 8, c + 12);
         if (col.every(i => state[i])) {
           lines++;
           col.forEach(i => winningIndices.add(i));
@@ -255,13 +268,13 @@
       }
 
       // 檢查 2 條對角斜線
-      const diag1 =;
+      const diag1 = new Array(0, 5, 10, 15);
       if (diag1.every(i => state[i])) {
         lines++;
         diag1.forEach(i => winningIndices.add(i));
       }
 
-      const diag2 =;
+      const diag2 = new Array(3, 6, 9, 12);
       if (diag2.every(i => state[i])) {
         lines++;
         diag2.forEach(i => winningIndices.add(i));
@@ -278,6 +291,7 @@
 
     function resetBoard() {
       if (confirm("確定要清空進度並重新洗牌嗎？")) {
+        localStorage.removeItem("sw_xmas_bingo_hash");
         localStorage.removeItem("sw_xmas_bingo_card");
         localStorage.removeItem("sw_xmas_bingo_state");
         initBoard();
