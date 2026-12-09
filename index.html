@@ -5,164 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>🎄社工部聖誕Mission Bingo🎄</title>
   <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-    body {
-      margin: 0;
-      padding: 14px 10px;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif;
-      background: linear-gradient(155deg, #c1121f 0%, #800f2f 48%, #2d6a4f 100%);
-      color: #fff;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    header {
-      text-align: center;
-      margin-bottom: 10px;
-      max-width: 480px;
-    }
-    h1 {
-      font-size: 1.32rem;
-      margin: 0 0 6px 0;
-      color: #fff3b0;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.25);
-    }
-    p.subtitle {
-      font-size: 0.85rem;
-      margin: 0;
-      color: #ffffff;
-      line-height: 1.4;
-    }
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-      max-width: 480px;
-      background: rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(4px);
-      padding: 8px 14px;
-      border-radius: 12px;
-      margin-bottom: 10px;
-      font-size: 0.9rem;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-    .status-bar span strong {
-      color: #ffd166;
-      font-size: 1.15rem;
-    }
-    button.reset-btn {
-      background: rgba(255, 255, 255, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      color: #fff;
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      width: 100%;
-      max-width: 480px;
-    }
-    .cell {
-      background: #fffdf9;
-      color: #1b4332;
-      border-radius: 12px;
-      padding: 8px 5px;
-      min-height: 88px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 0.85rem;
-      font-weight: 600;
-      line-height: 1.25;
-      cursor: pointer;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.18);
-      transition: transform 0.1s ease, background-color 0.2s ease, color 0.2s ease;
-      position: relative;
-      word-break: break-word;
-    }
-    .cell:active {
-      transform: scale(0.95);
-    }
-    .cell.active {
-      background: #2d6a4f;
-      color: #ffffff;
-      border: 2px solid #ffd166;
-    }
-    .cell.active::after {
-      content: "✓";
-      position: absolute;
-      top: 2px;
-      right: 5px;
-      font-size: 0.75rem;
-      color: #ffd166;
-      font-weight: bold;
-    }
-    .cell.line-win {
-      background: #ffd166;
-      color: #780000;
-      border: 2px solid #ffffff;
-    }
-    .cell.line-win::after {
-      color: #780000;
-    }
-    #bingo-banner {
-      display: none;
-      margin-top: 14px;
-      background: #ffd166;
-      color: #780000;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 1.05rem;
-      text-align: center;
-      max-width: 480px;
-      width: 100%;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-      animation: pop 0.3s ease;
-    }
-    @keyframes pop {
-      0% { transform: scale(0.85); }
-      100% { transform: scale(1); }
-    }
-    footer {
-      margin-top: 18px;
-      padding-bottom: 12px;
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: #fff3b0;
-      text-align: center;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    body { margin: 0; padding: 14px 10px; font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif; background: linear-gradient(155deg, #c1121f 0%, #800f2f 48%, #2d6a4f 100%); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+    header { text-align: center; margin-bottom: 10px; max-width: 480px; }
+    h1 { font-size: 1.32rem; margin: 0 0 6px 0; color: #fff3b0; text-shadow: 0 2px 4px rgba(0,0,0,0.25); }
+    p.subtitle { font-size: 0.85rem; margin: 0; color: #fff; line-height: 1.4; }
+    .status-bar { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 480px; background: rgba(255,255,255,0.2); padding: 8px 14px; border-radius: 12px; margin-bottom: 10px; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.25); }
+    .status-bar span strong { color: #ffd166; font-size: 1.15rem; }
+    button.reset-btn { background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.45); color: #fff; padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; width: 100%; max-width: 480px; }
+    .cell { background: #fffdf9; color: #1b4332; border-radius: 12px; padding: 8px 5px 6px; min-height: 94px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 0.84rem; font-weight: 600; line-height: 1.25; cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.18); transition: transform 0.1s, background-color 0.2s, color 0.2s; position: relative; word-break: break-word; }
+    .cell:active { transform: scale(0.95); }
+    .cell.active { background: #2d6a4f; color: #fff; border: 2px solid #ffd166; }
+    .cell.active::after { content: "✓"; position: absolute; top: 2px; right: 5px; font-size: 0.72rem; color: #ffd166; font-weight: bold; }
+    .cell.line-win { background: #ffd166; color: #780000; border: 2px solid #fff; }
+    .cell.line-win::after { color: #780000; }
+    .note-badge { display: none; margin-top: 5px; background: rgba(0,0,0,0.28); color: #fff3b0; font-size: 0.72rem; font-weight: 700; padding: 2px 6px; border-radius: 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cell.active .note-badge.has-note { display: inline-block; }
+    .cell.line-win .note-badge.has-note { background: rgba(120,0,0,0.15); color: #780000; }
+    #bingo-banner { display: none; margin-top: 14px; background: #ffd166; color: #780000; padding: 12px 18px; border-radius: 12px; font-weight: 800; font-size: 1.05rem; text-align: center; max-width: 480px; width: 100%; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+    footer { margin-top: 18px; padding-bottom: 12px; font-size: 0.98rem; font-weight: 600; color: #fff3b0; text-align: center; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: #fffdf9; color: #1b4332; width: 100%; max-width: 360px; border-radius: 16px; padding: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); border: 3px solid #ffd166; }
+    .modal-title { font-size: 0.95rem; font-weight: 800; color: #800f2f; margin: 0 0 8px 0; }
+    .modal-mission { font-size: 0.92rem; background: #f1f8f5; padding: 10px; border-radius: 10px; margin-bottom: 12px; font-weight: 600; line-height: 1.35; }
+    .modal-input { width: 100%; padding: 10px 12px; font-size: 1rem; border: 2px solid #b7e4c7; border-radius: 10px; outline: none; margin-bottom: 14px; user-select: text; -webkit-user-select: text; }
+    .modal-actions { display: flex; gap: 8px; }
+    .modal-actions button { flex: 1; padding: 10px; border: none; border-radius: 10px; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+    .btn-save { background: #2d6a4f; color: #fff; }
+    .btn-clear { background: #ffe5e5; color: #c1121f; }
+    .btn-cancel { background: #e9ecef; color: #495057; }
   </style>
 </head>
 <body>
-
   <header>
     <h1>🎄社工部聖誕Mission Bingo🎄</h1>
-    <p class="subtitle">單手點擊完成任務！儲齊 <strong>2 條線</strong>（橫、直、斜均可）即刻大叫「BINGO!」</p>
+    <p class="subtitle">點擊格仔記低同事名字！儲齊 <strong>2 條線</strong>（橫、直、斜均可）即叫「BINGO!」</p>
   </header>
-
   <div class="status-bar">
     <span>已完成線數：<strong id="line-count">0</strong> / 2 條線</span>
     <button class="reset-btn" onclick="resetBoard()">重新洗牌</button>
   </div>
-
   <div class="grid" id="bingo-grid"></div>
-
   <div id="bingo-banner">🎉 BINGO！快啲舉手大叫「BINGO!」啦！ 🎉</div>
-
   <footer>一邊食一邊傾 · 祝大家聖誕快樂 Merry Christmas!</footer>
+
+  <div class="modal-overlay" id="note-modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+      <div class="modal-title">🎄 完成任務紀錄</div>
+      <div class="modal-mission" id="modal-mission-text"></div>
+      <input type="text" id="modal-note-input" class="modal-input" maxlength="18" placeholder="輸入同事名字／答案（可留空）" />
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">取消</button>
+        <button class="btn-clear" id="btn-unmark" onclick="unmarkCell()">取消剔選</button>
+        <button class="btn-save" onclick="saveCell()">完成儲存</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const items = [
@@ -183,122 +83,75 @@
       "搵出一位今日著咗紅色或綠色元素嘅同事",
       "同另一位同事互相講一句新年祝福語"
     ];
-
     const gridEl = document.getElementById("bingo-grid");
     const lineCountEl = document.getElementById("line-count");
     const bannerEl = document.getElementById("bingo-banner");
+    const modalEl = document.getElementById("note-modal");
+    const modalMissionEl = document.getElementById("modal-mission-text");
+    const modalInputEl = document.getElementById("modal-note-input");
+    const btnUnmarkEl = document.getElementById("btn-unmark");
     const itemsHash = JSON.stringify(items);
-    let state = Array(16).fill(false);
+    let cardItems = [], state = Array(16).fill(false), notes = Array(16).fill(""), activeEditIdx = null;
 
-    function shuffle(array) {
-      const arr = [...array];
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-      }
+    function shuffle(a) {
+      const arr = [...a];
+      for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
       return arr;
     }
-
+    function saveStorage() {
+      localStorage.setItem("sw_xmas_bingo_hash", itemsHash);
+      localStorage.setItem("sw_xmas_bingo_card", JSON.stringify(cardItems));
+      localStorage.setItem("sw_xmas_bingo_state", JSON.stringify(state));
+      localStorage.setItem("sw_xmas_bingo_notes", JSON.stringify(notes));
+    }
     function initBoard() {
-      let cardItems = null;
+      let ok = false;
       try {
-        const savedHash = localStorage.getItem("sw_xmas_bingo_hash");
-        const savedCard = JSON.parse(localStorage.getItem("sw_xmas_bingo_card"));
-        const savedState = JSON.parse(localStorage.getItem("sw_xmas_bingo_state"));
-
-        if (
-          savedHash === itemsHash &&
-          Array.isArray(savedCard) && savedCard.length === 16 &&
-          Array.isArray(savedState) && savedState.length === 16
-        ) {
-          cardItems = savedCard;
-          state = savedState;
+        const h = localStorage.getItem("sw_xmas_bingo_hash"), c = JSON.parse(localStorage.getItem("sw_xmas_bingo_card")), s = JSON.parse(localStorage.getItem("sw_xmas_bingo_state")), n = JSON.parse(localStorage.getItem("sw_xmas_bingo_notes"));
+        if (h === itemsHash && Array.isArray(c) && c.length === 16 && Array.isArray(s) && s.length === 16) {
+          cardItems = c; state = s; notes = Array.isArray(n) && n.length === 16 ? n : Array(16).fill(""); ok = true;
         }
-      } catch (e) {
-        cardItems = null;
-      }
-
-      if (!cardItems) {
-        cardItems = shuffle(items);
-        state = Array(16).fill(false);
-        localStorage.setItem("sw_xmas_bingo_hash", itemsHash);
-        localStorage.setItem("sw_xmas_bingo_card", JSON.stringify(cardItems));
-        localStorage.setItem("sw_xmas_bingo_state", JSON.stringify(state));
-      }
-
+      } catch (e) {}
+      if (!ok) { cardItems = shuffle(items); state = Array(16).fill(false); notes = Array(16).fill(""); saveStorage(); }
       gridEl.innerHTML = "";
       cardItems.forEach((text, idx) => {
-        const cell = document.createElement("div");
-        cell.className = "cell" + (state[idx] ? " active" : "");
-        cell.textContent = text;
-        cell.onclick = () => toggleCell(idx);
-        gridEl.appendChild(cell);
+        const cell = document.createElement("div"); cell.className = "cell";
+        const sp = document.createElement("span"); sp.textContent = text;
+        const bg = document.createElement("div"); bg.className = "note-badge";
+        cell.append(sp, bg); cell.onclick = () => openModal(idx); gridEl.appendChild(cell);
       });
-
       updateBoardUI();
     }
-
-    function toggleCell(idx) {
-      state[idx] = !state[idx];
-      localStorage.setItem("sw_xmas_bingo_state", JSON.stringify(state));
-      updateBoardUI();
+    function openModal(idx) {
+      activeEditIdx = idx; modalMissionEl.textContent = cardItems[idx]; modalInputEl.value = notes[idx] || "";
+      btnUnmarkEl.style.display = state[idx] ? "block" : "none"; modalEl.classList.add("open"); setTimeout(() => modalInputEl.focus(), 50);
     }
-
+    function closeModal() { modalEl.classList.remove("open"); activeEditIdx = null; }
+    function saveCell() { if (activeEditIdx === null) return; state[activeEditIdx] = true; notes[activeEditIdx] = modalInputEl.value.trim(); saveStorage(); updateBoardUI(); closeModal(); }
+    function unmarkCell() { if (activeEditIdx === null) return; state[activeEditIdx] = false; notes[activeEditIdx] = ""; saveStorage(); updateBoardUI(); closeModal(); }
+    modalInputEl.addEventListener("keydown", e => { if (e.key === "Enter") saveCell(); });
     function updateBoardUI() {
-      const cells = gridEl.querySelectorAll(".cell");
-      const winningIndices = new Set();
-      let lines = 0;
-
-      // 檢查 4 條橫線
-      for (let r = 0; r < 4; r++) {
-        const row = new Array(r * 4, r * 4 + 1, r * 4 + 2, r * 4 + 3);
-        if (row.every(i => state[i])) {
-          lines++;
-          row.forEach(i => winningIndices.add(i));
-        }
-      }
-
-      // 檢查 4 條直線
-      for (let c = 0; c < 4; c++) {
-        const col = new Array(c, c + 4, c + 8, c + 12);
-        if (col.every(i => state[i])) {
-          lines++;
-          col.forEach(i => winningIndices.add(i));
-        }
-      }
-
-      // 檢查 2 條對角斜線
-      const diag1 = new Array(0, 5, 10, 15);
-      if (diag1.every(i => state[i])) {
-        lines++;
-        diag1.forEach(i => winningIndices.add(i));
-      }
-
-      const diag2 = new Array(3, 6, 9, 12);
-      if (diag2.every(i => state[i])) {
-        lines++;
-        diag2.forEach(i => winningIndices.add(i));
-      }
-
+      const cells = gridEl.querySelectorAll(".cell"), win = new Set(); let lines = 0;
+      for (let r = 0; r < 4; r++) { const row = new Array(r*4, r*4+1, r*4+2, r*4+3); if (row.every(i => state[i])) { lines++; row.forEach(i => win.add(i)); } }
+      for (let c = 0; c < 4; c++) { const col = new Array(c, c+4, c+8, c+12); if (col.every(i => state[i])) { lines++; col.forEach(i => win.add(i)); } }
+      const d1 = new Array(0, 5, 10, 15), d2 = new Array(3, 6, 9, 12);
+      if (d1.every(i => state[i])) { lines++; d1.forEach(i => win.add(i)); }
+      if (d2.every(i => state[i])) { lines++; d2.forEach(i => win.add(i)); }
       cells.forEach((cell, idx) => {
-        cell.classList.toggle("active", state[idx]);
-        cell.classList.toggle("line-win", winningIndices.has(idx));
-      });
-
-      lineCountEl.textContent = lines;
-      bannerEl.style.display = lines >= 2 ? "block" : "none";
-    }
-
-    function resetBoard() {
-      if (confirm("確定要清空進度並重新洗牌嗎？")) {
-        localStorage.removeItem("sw_xmas_bingo_hash");
-        localStorage.removeItem("sw_xmas_bingo_card");
-        localStorage.removeItem("sw_xmas_bingo_state");
-        initBoard();
-      }
-    }
-
-    initBoard();
-  </script>
+        cell.classList.toggle("active", state[idx]); cell.classList.toggle("line-win", win.has(idx));
+        const bg = cell.querySelector(".note-badge");
+        if (state[idx] && notes[idx]) { bg.textContent = "👤 " + notes[idx]; bg.classList.add("has-note"); }
+else { bg.textContent = ""; bg.classList.remove("has-note"); }
+});
+lineCountEl.textContent = lines; bannerEl.style.display = lines >= 2 ? "block" : "none";
+}
+function resetBoard() {
+if (confirm("確定要清空進度並重新洗牌嗎？")) {
+["sw_xmas_bingo_hash","sw_xmas_bingo_card","sw_xmas_bingo_state","sw_xmas_bingo_notes"].forEach(k => localStorage.removeItem(k));
+initBoard();
+}
+}
+initBoard();
+     </script>
 </body>
 </html>
