@@ -64,8 +64,7 @@
     </div>
   </div>
 
-  <script>
-    // 8 個快速互動動作 (Actions)
+<script>
     const actions = [
       "同同事講一句欣賞佢嘅說話",
       "為一位同事夾食物",
@@ -77,7 +76,6 @@
       "同另一位同事講句新年祝福語"
     ];
 
-    // 8 個破冰問答 (Q&As)
     const questions = [
       "問同事最難忘嘅聖誕禮物",
       "問一位同事 2027 最想去旅行嘅地方",
@@ -90,41 +88,40 @@
     ];
 
     const items = actions.concat(questions);
+    const gridEl = document.getElementById("bingo-grid");
+    const lineCountEl = document.getElementById("line-count");
+    const bannerEl = document.getElementById("bingo-banner");
+    const modalEl = document.getElementById("note-modal");
+    const modalMissionEl = document.getElementById("modal-mission-text");
+    const modalInputEl = document.getElementById("modal-note-input");
+    const btnUnmarkEl = document.getElementById("btn-unmark");
+    const itemsHash = JSON.stringify(items);
+    let cardItems = [], state = Array(16).fill(false), notes = Array(16).fill(""), activeEditIdx = null;
 
     function shuffleArray(a) {
       const arr = [...a];
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-      }
+      for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
       return arr;
     }
 
     function shuffle() {
-      const a = shuffleArray(actions);
-      const q = shuffleArray(questions);
-      const board = new Array(16);
+      const a = shuffleArray(actions), q = shuffleArray(questions), board = new Array(16);
       let ai = 0, qi = 0;
-
-      // 棋盤式平均分佈：每行、每列、每條斜線都一定係「2個動作 + 2個問答」，杜絕 Speed-run！
       for (let r = 0; r < 4; r++) {
         for (let c = 0; c < 4; c++) {
-          const idx = r * 4 + c;
-          if ((r + c) % 2 === 0) {
-            board[idx] = a[ai++];
-          } else {
-            board[idx] = q[qi++];
-          }
+          board[r * 4 + c] = (r + c) % 2 === 0 ? a[ai++] : q[qi++];
         }
       }
       return board;
     }
+
     function saveStorage() {
       localStorage.setItem("sw_xmas_bingo_hash", itemsHash);
       localStorage.setItem("sw_xmas_bingo_card", JSON.stringify(cardItems));
       localStorage.setItem("sw_xmas_bingo_state", JSON.stringify(state));
       localStorage.setItem("sw_xmas_bingo_notes", JSON.stringify(notes));
     }
+
     function initBoard() {
       let ok = false;
       try {
@@ -133,7 +130,7 @@
           cardItems = c; state = s; notes = Array.isArray(n) && n.length === 16 ? n : Array(16).fill(""); ok = true;
         }
       } catch (e) {}
-      if (!ok) { cardItems = shuffle(items); state = Array(16).fill(false); notes = Array(16).fill(""); saveStorage(); }
+      if (!ok) { cardItems = shuffle(); state = Array(16).fill(false); notes = Array(16).fill(""); saveStorage(); }
       gridEl.innerHTML = "";
       cardItems.forEach((text, idx) => {
         const cell = document.createElement("div"); cell.className = "cell";
@@ -143,6 +140,7 @@
       });
       updateBoardUI();
     }
+
     function openModal(idx) {
       activeEditIdx = idx; modalMissionEl.textContent = cardItems[idx]; modalInputEl.value = notes[idx] || "";
       btnUnmarkEl.style.display = state[idx] ? "block" : "none"; modalEl.classList.add("open"); setTimeout(() => modalInputEl.focus(), 50);
@@ -151,6 +149,7 @@
     function saveCell() { if (activeEditIdx === null) return; state[activeEditIdx] = true; notes[activeEditIdx] = modalInputEl.value.trim(); saveStorage(); updateBoardUI(); closeModal(); }
     function unmarkCell() { if (activeEditIdx === null) return; state[activeEditIdx] = false; notes[activeEditIdx] = ""; saveStorage(); updateBoardUI(); closeModal(); }
     modalInputEl.addEventListener("keydown", e => { if (e.key === "Enter") saveCell(); });
+
     function updateBoardUI() {
       const cells = gridEl.querySelectorAll(".cell"), win = new Set(); let lines = 0;
       for (let r = 0; r < 4; r++) { const row = new Array(r*4, r*4+1, r*4+2, r*4+3); if (row.every(i => state[i])) { lines++; row.forEach(i => win.add(i)); } }
@@ -162,17 +161,22 @@
         cell.classList.toggle("active", state[idx]); cell.classList.toggle("line-win", win.has(idx));
         const bg = cell.querySelector(".note-badge");
         if (state[idx] && notes[idx]) { bg.textContent = "👤 " + notes[idx]; bg.classList.add("has-note"); }
-else { bg.textContent = ""; bg.classList.remove("has-note"); }
-});
-lineCountEl.textContent = lines; bannerEl.style.display = lines >= 2 ? "block" : "none";
-}
-function resetBoard() {
-if (confirm("確定要清空進度並重新洗牌嗎？")) {
-["sw_xmas_bingo_hash","sw_xmas_bingo_card","sw_xmas_bingo_state","sw_xmas_bingo_notes"].forEach(k => localStorage.removeItem(k));
-initBoard();
-}
-}
-initBoard();
-     </script>
+        else { bg.textContent = ""; bg.classList.remove("has-note"); }
+      });
+      lineCountEl.textContent = lines; bannerEl.style.display = lines >= 2 ? "block" : "none";
+    }
+
+    function resetBoard() {
+      if (confirm("確定要清空進度並重新洗牌嗎？")) {
+        localStorage.removeItem("sw_xmas_bingo_hash");
+        localStorage.removeItem("sw_xmas_bingo_card");
+        localStorage.removeItem("sw_xmas_bingo_state");
+        localStorage.removeItem("sw_xmas_bingo_notes");
+        initBoard();
+      }
+    }
+
+    initBoard();
+  </script>
 </body>
 </html>
