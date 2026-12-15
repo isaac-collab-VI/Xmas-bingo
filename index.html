@@ -65,8 +65,8 @@
   </div>
 
   <script>
-    const items = [
-      // 8 個零接觸輕鬆互動動作 (Actions)
+    // 8 個快速互動動作 (Actions)
+    const actions = [
       "同同事講一句欣賞佢嘅說話",
       "為一位同事夾食物",
       "遞一張紙巾俾有需要嘅同事",
@@ -74,32 +74,50 @@
       "用廣東話及英文以外語言講聖誕快樂",
       "同另一位同事齊聲講「聖誕快樂」",
       "同一位同事包剪揼贏一鋪",
-      "同另一位同事對望唔准笑 5 秒",
+      "同另一位同事講句新年祝福語"
+    ];
 
-      // 8 個快問快答破冰 (Quick Chats)
-      "問一位同事 2027 最想去邊旅行",
+    // 8 個破冰問答 (Q&As)
+    const questions = [
+      "問同事最難忘嘅聖誕禮物",
+      "問一位同事 2027 最想去旅行嘅地方",
       "同同事分享今年一件開心嘅小事",
       "問同事聖誕假期最想做嘅一件事",
       "搵出同你鍾意同一款食物嘅同事",
       "搵出一位 12 月出世嘅本月壽星",
-      "問同事今年最推薦嘅一本書或戲",
-      "分享今年一個新嘗試",
-      "同另一位同事講句新年祝福語"
+      "問同事今年最推薦嘅一本書或一套戲",
+      "分享今年一個新嘗試"
     ];
-    const gridEl = document.getElementById("bingo-grid");
-    const lineCountEl = document.getElementById("line-count");
-    const bannerEl = document.getElementById("bingo-banner");
-    const modalEl = document.getElementById("note-modal");
-    const modalMissionEl = document.getElementById("modal-mission-text");
-    const modalInputEl = document.getElementById("modal-note-input");
-    const btnUnmarkEl = document.getElementById("btn-unmark");
-    const itemsHash = JSON.stringify(items);
-    let cardItems = [], state = Array(16).fill(false), notes = Array(16).fill(""), activeEditIdx = null;
 
-    function shuffle(a) {
+    const items = actions.concat(questions);
+
+    function shuffleArray(a) {
       const arr = [...a];
-      for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
       return arr;
+    }
+
+    function shuffle() {
+      const a = shuffleArray(actions);
+      const q = shuffleArray(questions);
+      const board = new Array(16);
+      let ai = 0, qi = 0;
+
+      // 棋盤式平均分佈：每行、每列、每條斜線都一定係「2個動作 + 2個問答」，杜絕 Speed-run！
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const idx = r * 4 + c;
+          if ((r + c) % 2 === 0) {
+            board[idx] = a[ai++];
+          } else {
+            board[idx] = q[qi++];
+          }
+        }
+      }
+      return board;
     }
     function saveStorage() {
       localStorage.setItem("sw_xmas_bingo_hash", itemsHash);
