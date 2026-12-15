@@ -14,34 +14,20 @@
     .status-bar span strong { color: #ffd166; font-size: 1.15rem; }
     button.reset-btn { background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.45); color: #fff; padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
     .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; width: 100%; max-width: 480px; }
-    .cell { background: #fffdf9; color: #1b4332; border-radius: 12px; padding: 8px 5px 6px; min-height: 94px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 0.84rem; font-weight: 600; line-height: 1.25; cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.18); transition: transform 0.1s, background-color 0.2s, color 0.2s; position: relative; word-break: break-word; }
+    .cell { background: #fffdf9; color: #1b4332; border-radius: 12px; padding: 8px 6px; min-height: 92px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 0.85rem; font-weight: 600; line-height: 1.25; cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.18); transition: transform 0.1s, background-color 0.2s, color 0.2s; position: relative; word-break: break-word; }
     .cell:active { transform: scale(0.95); }
     .cell.active { background: #2d6a4f; color: #fff; border: 2px solid #ffd166; }
-    .cell.active::after { content: "✓"; position: absolute; top: 2px; right: 5px; font-size: 0.72rem; color: #ffd166; font-weight: bold; }
+    .cell.active::after { content: "✓"; position: absolute; top: 3px; right: 6px; font-size: 0.75rem; color: #ffd166; font-weight: bold; }
     .cell.line-win { background: #ffd166; color: #780000; border: 2px solid #fff; }
     .cell.line-win::after { color: #780000; }
-    .note-badge { display: none; margin-top: 5px; background: rgba(0,0,0,0.28); color: #fff3b0; font-size: 0.72rem; font-weight: 700; padding: 2px 6px; border-radius: 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .cell.active .note-badge.has-note { display: inline-block; }
-    .cell.line-win .note-badge.has-note { background: rgba(120,0,0,0.15); color: #780000; }
     #bingo-banner { display: none; margin-top: 14px; background: #ffd166; color: #780000; padding: 12px 18px; border-radius: 12px; font-weight: 800; font-size: 1.05rem; text-align: center; max-width: 480px; width: 100%; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
     footer { margin-top: 18px; padding-bottom: 12px; font-size: 0.98rem; font-weight: 600; color: #fff3b0; text-align: center; }
-    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
-    .modal-overlay.open { display: flex; }
-    .modal-box { background: #fffdf9; color: #1b4332; width: 100%; max-width: 360px; border-radius: 16px; padding: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); border: 3px solid #ffd166; }
-    .modal-title { font-size: 0.95rem; font-weight: 800; color: #800f2f; margin: 0 0 8px 0; }
-    .modal-mission { font-size: 0.92rem; background: #f1f8f5; padding: 10px; border-radius: 10px; margin-bottom: 12px; font-weight: 600; line-height: 1.35; }
-    .modal-input { width: 100%; padding: 10px 12px; font-size: 1rem; border: 2px solid #b7e4c7; border-radius: 10px; outline: none; margin-bottom: 14px; user-select: text; -webkit-user-select: text; }
-    .modal-actions { display: flex; gap: 8px; }
-    .modal-actions button { flex: 1; padding: 10px; border: none; border-radius: 10px; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
-    .btn-save { background: #2d6a4f; color: #fff; }
-    .btn-clear { background: #ffe5e5; color: #c1121f; }
-    .btn-cancel { background: #e9ecef; color: #495057; }
   </style>
 </head>
 <body>
   <header>
     <h1>🎄社工部聖誕Mission Bingo🎄</h1>
-    <p class="subtitle">點擊格仔記低同事名字！儲齊 <strong>2 條線</strong>（橫、直、斜均可）即叫「BINGO!」</p>
+    <p class="subtitle">單手點擊完成任務！儲齊 <strong>2 條線</strong>（橫、直、斜均可）即叫「BINGO!」</p>
   </header>
   <div class="status-bar">
     <span>已完成線數：<strong id="line-count">0</strong> / 2 條線</span>
@@ -51,20 +37,7 @@
   <div id="bingo-banner">🎉 BINGO！快啲舉手大叫「BINGO!」啦！ 🎉</div>
   <footer>一邊食一邊傾 · 祝大家聖誕快樂 Merry Christmas!</footer>
 
-  <div class="modal-overlay" id="note-modal" onclick="if(event.target===this)closeModal()">
-    <div class="modal-box">
-      <div class="modal-title">🎄 完成任務紀錄</div>
-      <div class="modal-mission" id="modal-mission-text"></div>
-      <input type="text" id="modal-note-input" class="modal-input" maxlength="18" placeholder="輸入同事名字／答案（可留空）" />
-      <div class="modal-actions">
-        <button class="btn-cancel" onclick="closeModal()">取消</button>
-        <button class="btn-clear" id="btn-unmark" onclick="unmarkCell()">取消剔選</button>
-        <button class="btn-save" onclick="saveCell()">完成儲存</button>
-      </div>
-    </div>
-  </div>
-
-<script>
+  <script>
     const actions = [
       "同同事講一句欣賞佢嘅說話",
       "為一位同事夾食物",
@@ -91,12 +64,8 @@
     const gridEl = document.getElementById("bingo-grid");
     const lineCountEl = document.getElementById("line-count");
     const bannerEl = document.getElementById("bingo-banner");
-    const modalEl = document.getElementById("note-modal");
-    const modalMissionEl = document.getElementById("modal-mission-text");
-    const modalInputEl = document.getElementById("modal-note-input");
-    const btnUnmarkEl = document.getElementById("btn-unmark");
     const itemsHash = JSON.stringify(items);
-    let cardItems = [], state = Array(16).fill(false), notes = Array(16).fill(""), activeEditIdx = null;
+    let cardItems = [], state = Array(16).fill(false);
 
     function shuffleArray(a) {
       const arr = [...a];
@@ -119,36 +88,33 @@
       localStorage.setItem("sw_xmas_bingo_hash", itemsHash);
       localStorage.setItem("sw_xmas_bingo_card", JSON.stringify(cardItems));
       localStorage.setItem("sw_xmas_bingo_state", JSON.stringify(state));
-      localStorage.setItem("sw_xmas_bingo_notes", JSON.stringify(notes));
     }
 
     function initBoard() {
       let ok = false;
       try {
-        const h = localStorage.getItem("sw_xmas_bingo_hash"), c = JSON.parse(localStorage.getItem("sw_xmas_bingo_card")), s = JSON.parse(localStorage.getItem("sw_xmas_bingo_state")), n = JSON.parse(localStorage.getItem("sw_xmas_bingo_notes"));
+        const h = localStorage.getItem("sw_xmas_bingo_hash"), c = JSON.parse(localStorage.getItem("sw_xmas_bingo_card")), s = JSON.parse(localStorage.getItem("sw_xmas_bingo_state"));
         if (h === itemsHash && Array.isArray(c) && c.length === 16 && Array.isArray(s) && s.length === 16) {
-          cardItems = c; state = s; notes = Array.isArray(n) && n.length === 16 ? n : Array(16).fill(""); ok = true;
+          cardItems = c; state = s; ok = true;
         }
       } catch (e) {}
-      if (!ok) { cardItems = shuffle(); state = Array(16).fill(false); notes = Array(16).fill(""); saveStorage(); }
+      if (!ok) { cardItems = shuffle(); state = Array(16).fill(false); saveStorage(); }
       gridEl.innerHTML = "";
       cardItems.forEach((text, idx) => {
-        const cell = document.createElement("div"); cell.className = "cell";
-        const sp = document.createElement("span"); sp.textContent = text;
-        const bg = document.createElement("div"); bg.className = "note-badge";
-        cell.append(sp, bg); cell.onclick = () => openModal(idx); gridEl.appendChild(cell);
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        cell.textContent = text;
+        cell.onclick = () => toggleCell(idx);
+        gridEl.appendChild(cell);
       });
       updateBoardUI();
     }
 
-    function openModal(idx) {
-      activeEditIdx = idx; modalMissionEl.textContent = cardItems[idx]; modalInputEl.value = notes[idx] || "";
-      btnUnmarkEl.style.display = state[idx] ? "block" : "none"; modalEl.classList.add("open"); setTimeout(() => modalInputEl.focus(), 50);
+    function toggleCell(idx) {
+      state[idx] = !state[idx];
+      saveStorage();
+      updateBoardUI();
     }
-    function closeModal() { modalEl.classList.remove("open"); activeEditIdx = null; }
-    function saveCell() { if (activeEditIdx === null) return; state[activeEditIdx] = true; notes[activeEditIdx] = modalInputEl.value.trim(); saveStorage(); updateBoardUI(); closeModal(); }
-    function unmarkCell() { if (activeEditIdx === null) return; state[activeEditIdx] = false; notes[activeEditIdx] = ""; saveStorage(); updateBoardUI(); closeModal(); }
-    modalInputEl.addEventListener("keydown", e => { if (e.key === "Enter") saveCell(); });
 
     function updateBoardUI() {
       const cells = gridEl.querySelectorAll(".cell"), win = new Set(); let lines = 0;
@@ -158,20 +124,16 @@
       if (d1.every(i => state[i])) { lines++; d1.forEach(i => win.add(i)); }
       if (d2.every(i => state[i])) { lines++; d2.forEach(i => win.add(i)); }
       cells.forEach((cell, idx) => {
-        cell.classList.toggle("active", state[idx]); cell.classList.toggle("line-win", win.has(idx));
-        const bg = cell.querySelector(".note-badge");
-        if (state[idx] && notes[idx]) { bg.textContent = "👤 " + notes[idx]; bg.classList.add("has-note"); }
-        else { bg.textContent = ""; bg.classList.remove("has-note"); }
+        cell.classList.toggle("active", state[idx]);
+        cell.classList.toggle("line-win", win.has(idx));
       });
-      lineCountEl.textContent = lines; bannerEl.style.display = lines >= 2 ? "block" : "none";
+      lineCountEl.textContent = lines;
+      bannerEl.style.display = lines >= 2 ? "block" : "none";
     }
 
     function resetBoard() {
       if (confirm("確定要清空進度並重新洗牌嗎？")) {
-        localStorage.removeItem("sw_xmas_bingo_hash");
-        localStorage.removeItem("sw_xmas_bingo_card");
-        localStorage.removeItem("sw_xmas_bingo_state");
-        localStorage.removeItem("sw_xmas_bingo_notes");
+        ["sw_xmas_bingo_hash","sw_xmas_bingo_card","sw_xmas_bingo_state","sw_xmas_bingo_notes"].forEach(k => localStorage.removeItem(k));
         initBoard();
       }
     }
